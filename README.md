@@ -82,5 +82,3 @@ An empty Custom file changes nothing. Custom files change only step content and 
 ## Contributing
 Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). File names are a contract that tools parse, so any naming change needs a CHANGELOG entry.
 
-## Pitch material
-`pitch/` holds a slide deck and two rendered versions of the spec, for presenting Relay. The spec in `SPEC.md` is the source of truth.

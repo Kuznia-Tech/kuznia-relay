@@ -5,6 +5,8 @@ Spec versions. File and folder names are a contract (SPEC section 4), so any cha
 ## 1.3 (2026-12-17)
 Per-step files, a project layer that wins over the defaults, extra steps, and a map for AI agents. The five steps behave as in 1.2.
 
+`pitch/` (slide decks and rendered copies of the spec) is removed from the repo; `SPEC.md` is the only copy here.
+
 **Naming changes (tools must update):**
 - New folder `Workflow/Steps/` with one file per step: `1 Analyze.md`, `2 Spec check.md`, `3 Build.md`, `4 Review.md`, `5 Done.md`, and `4a Pre-push review.md`. Step names are unchanged.
 - New folder `Custom/` at the knowledge-base root: `All steps.md`, `Planner.md`, `Review standards.md`, and `<#> <Step>.md` per step. A `replaces: default` first line makes a step's Custom file replace the step file.

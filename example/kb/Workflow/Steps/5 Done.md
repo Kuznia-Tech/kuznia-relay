@@ -1,6 +1,6 @@
 # 5 Done
 
-Default step file, Kuznia Relay 1.3. Every `5 Done` prompt links it. Don't edit it for project wishes: write them in `Custom/5 Done.md` (see `CUSTOMIZE.md`). The merge rules below are core: a Custom file can add to them, not change them.
+Default step file, Kuznia Relay 1.3. Every `5 Done` prompt links it. Don't edit it for project wishes: write them in `Custom/5 Done.md` (see `CUSTOMIZE.md`). The merge rules below are also in `SPEC.md` and `AGENT-RULES.md`, so a Custom file can add to them, not change them.
 
 ## Job
 Merge the approved commit into the feature branch, run the full Done test list, tag and push (SPEC section 5.2).

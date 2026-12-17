@@ -67,12 +67,12 @@ See [example/](example/) for a complete run on a toy app: a spec check with a fi
 ## Customising
 Every step has its own file in `Workflow/Steps/`. Your project's wishes go in `Custom/` in the knowledge base, never in the spec or the step files:
 - code style, thinking style, project quirks → `Custom/All steps.md`
-- stricter reviews → `Custom/4 Review.md`; what your reviewers keep flagging → `Custom/Review standards.md`
+- stricter reviews → `Custom/4 Review.md` (Pre-push review uses it too); what your reviewers keep flagging → `Custom/Review standards.md`
 - how Specs and Plans are written → `Custom/Planner.md`
 - your own version of a step → `Custom/<step>.md` starting with `replaces: default`
 - an extra step, such as Pre-push review → `extra_steps` in `RELAY.md`
 
-An empty Custom file changes nothing. A few core rules can't be overridden: one step per agent, checks never fix, no self-review, push only to the allowed remote, file names, the verdict line. The planner reads [CUSTOMIZE.md](kit/CUSTOMIZE.md), so you can simply ask it: "make reviews stricter about error handling".
+An empty Custom file changes nothing. Custom files change only step content: `SPEC.md` and `AGENT-RULES.md` always win, so rules such as one step per agent, checks never fix, no self-review, push only to the allowed remote, file names and the verdict line can't be overridden. The planner reads [CUSTOMIZE.md](kit/CUSTOMIZE.md), so you can simply ask it: "make reviews stricter about error handling".
 
 ## Good to know
 - **The agent rules run on trust today.** Nothing yet stops an agent that ignores "never force-push" or "edit only your report". A hooks pack that enforces them is planned.

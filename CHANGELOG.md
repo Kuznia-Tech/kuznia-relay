@@ -11,18 +11,22 @@ Per-step files, a project layer that wins over the defaults, extra steps, and a 
 - New file `CUSTOMIZE.md` at the knowledge-base root. `CLAUDE.md` now also imports it.
 - Extra step names: `<#><letter> <Step>`, the number of the step they follow plus a letter. Relay ships `4a Pre-push review`; prompts and reports `<TaskID> - 4a Pre-push review[ (n)].md`.
 - New optional `RELAY.md` key `extra_steps` (each entry `step`, `run: always | on_request`; absent or `none` = no extra steps).
-- New planner command `add step <task>: <step>`.
+- New planner command `add step <task>: <step>`, for any step listed in `extra_steps` (`always` or `on_request`).
 - Task card: new body line `**Extra steps:**` (front matter unchanged).
 - `Workflow/Templates/Prompt.md` is now a thin wrapper: new **Step file** and **Project rules** lines; the "Rules for this step" section with its "(Review) …" bullets is gone (moved to the step files).
 - `Workflow/Templates/Report.md`: the per-step "Findings or changes" bullets moved to the step files; an evidence block follows the Findings table for Review and Pre-push review.
 
 **Rules:**
 - Every prompt links its step file and the non-empty Custom files (SPEC section 9, section 12). The planner builds prompts from the step files.
-- Order, strongest first: core rules, `Custom/<step>.md`, `Custom/All steps.md`, the step file. Empty Custom files change nothing.
-- Core rules no Custom file can override: one step per agent in a fresh context; checks never fix; a reviewer never reviews its own code; push only to `allowed_remote`; file and folder names; the verdict line (SPEC 12.3, `AGENT-RULES.md`).
-- Extra steps run only when listed in `extra_steps` (SPEC 5.4). `4a Pre-push review` sits after code approval and before Done: a fresh agent reviews the whole change against `base`, runs the Done test list, and re-checks every earlier outside reviewer comment with `file:line`. Its findings go through a normal fix round; its re-check shares the fix round's number.
-- Review has a general quality checklist, "evidence or drop" for every finding, and a one-line reply format for fixed findings. Review steps read `Custom/Review standards.md` first when it isn't empty.
-- Fix-round reports use that reply format and list the sibling code checked; a sibling with the same bug is reported, not fixed.
+- Custom files change only step-file content; `SPEC.md` and `AGENT-RULES.md` always win. Order, strongest first: `SPEC.md` and `AGENT-RULES.md`, `Custom/<step>.md`, `Custom/All steps.md`, the step file. Empty Custom files change nothing. A file that replaces the step file is linked once, as the step file.
+- The six core rules a Custom file most often runs into: one step per agent in a fresh context; checks never fix; a reviewer never reviews its own code; push only to `allowed_remote`; file and folder names; the verdict line (SPEC 12.3, `AGENT-RULES.md`).
+- `Custom/4 Review.md` also applies to `4a Pre-push review`; when it replaces the default, Pre-push review uses its checklist.
+- Extra steps run only when listed in `extra_steps` (SPEC 5.4); each entry has `step` and `run`. When step N is finished, the task moves to the first extra step `N<letter>` on the card, in letter order, before N+1. An extra check runs again after any later fix round that changes code it already checked. Approval after a clean extra-step re-check moves to the step after that extra step.
+- `4a Pre-push review` sits after code approval and before Done: a fresh agent reviews the whole change against `base` (the feature branch with the commit under review merged: the approved commit, or on a re-check the last fix-round commit), runs `env.worktree_setup` and the Done test list, and re-checks every earlier outside reviewer comment with `file:line`. Its findings go through a normal fix round; its re-check shares the fix round's number. A finding in another task's code names that task and becomes a new corrective task or a `2 Spec fix`; the Owner picks.
+- The round limit counts runs, not the number in the name.
+- Review has a general quality checklist, "evidence or drop" for every finding, and a one-line reply format for fixed findings. Review steps read `Custom/Review standards.md` first when it isn't empty. Running the test commands in Review stays optional, as in 1.2.
+- Fix-round reports give what changed per finding, then that reply line, and list the sibling code checked; a sibling with the same bug is reported, not fixed.
+- Every prompt links its step file; extension steps link their extension file instead.
 - `Custom/` is written by the Owner, or the planner when the Owner asks. Step files, templates, `SPEC.md`, `AGENT-RULES.md` and `CUSTOMIZE.md` are never edited for project wishes.
 
 ## 1.2 (2026-11-06)

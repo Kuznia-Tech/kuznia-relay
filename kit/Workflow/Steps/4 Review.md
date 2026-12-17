@@ -1,6 +1,6 @@
 # 4 Review
 
-Default step file, Kuznia Relay 1.3. Every `4 Review` prompt, re-checks included, links it; `4a Pre-push review` reuses its checklist and evidence rules. Don't edit it for project wishes: write them in `Custom/4 Review.md`, and what your reviewers keep flagging in `Custom/Review standards.md` (see `CUSTOMIZE.md`).
+Default step file, Kuznia Relay 1.3. Every `4 Review` prompt, re-checks included, links it; `4a Pre-push review` reuses its checklist and evidence rules. Don't edit it for project wishes: write them in `Custom/4 Review.md` (it applies to `4a Pre-push review` too), and what your reviewers keep flagging in `Custom/Review standards.md` (see `CUSTOMIZE.md`).
 
 ## Job
 Review the task's code change against its Spec and the requirement sources, as a fresh agent that didn't write it. A check only finds and logs (SPEC section 6).
@@ -12,7 +12,7 @@ Review the task's code change against its Spec and the requirement sources, as a
 - `Custom/Review standards.md` first among the project rules, when it isn't empty.
 
 ## Rules
-- Read-only: change no code. Work in a throwaway detached worktree. Run the test commands yourself.
+- Read-only: change no code. Work in a throwaway detached worktree. You may run the test commands there (run `env.worktree_setup` from `RELAY.md` first); it is not required.
 - Read `Custom/Review standards.md` first when the prompt links it: it lists what this team's reviewers keep flagging. Check each point.
 - Log findings in the report's Findings table, IDs continuing from the task card. Never fix them, never offer to.
 - Severity: **blocker** (wrong behaviour, contradicts a decision or a requirement), **should fix** (real problem, not fatal: missing test, edge case), **nit** (polish, style, naming).
@@ -42,4 +42,4 @@ When a finding is fixed, the fix-round report (and any reply to a reviewer) says
 For a finding that isn't about behaviour, `proof command <command>` takes the place of the regression test.
 
 ## Report
-From `Workflow/Templates/Report.md`. Fill **Previous findings** (re-check only) and **Findings**, then the evidence blocks. Tests: the commands you ran and their counts. Last line: the verdict.
+From `Workflow/Templates/Report.md`. Fill **Previous findings** (re-check only) and **Findings**, then the evidence blocks. Tests: the commands you ran and their counts, or `not run (read-only step)`. Last line: the verdict.

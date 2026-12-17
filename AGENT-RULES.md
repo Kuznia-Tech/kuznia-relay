@@ -3,7 +3,7 @@
 Every Kuznia Relay agent follows these, every step. Prompts link this file. Spec: `SPEC.md` in the knowledge base.
 
 ## Before you start
-1. Read your prompt, this file, your step file (`Workflow/Steps/<#> <Step>.md`, or the Custom file the prompt names in its place), the project rules the prompt lists (`Custom/…`), the task card, and every file they link. Paths in the prompt are absolute. Project rules win over the step file; the core rules below win over both.
+1. Read your prompt, this file, your step file (`Workflow/Steps/<#> <Step>.md`, or the Custom file the prompt names in its place), the project rules the prompt lists (`Custom/…`), the task card, and every file they link. Paths in the prompt are absolute. Project rules win over the step file; this file and `SPEC.md` win over both.
 2. Read the requirement sources listed in `RELAY.md` (paths there are relative to the knowledge base) and check your work against them, in its precedence order. Report matches and conflicts under "Design check".
 3. Check the remote: `git remote get-url <name>` and `git remote get-url --push --all <name>` (one line, no others) must both equal the `allowed_remote` URL in `RELAY.md`. If not, stop and report.
 4. Fetch it and check that the branch you start from matches the remote. Say so in your report, with the base commit.
@@ -39,7 +39,7 @@ Every Kuznia Relay agent follows these, every step. Prompts link this file. Spec
 - Stop only processes you started, by PID or port. Never `pkill -f` / `killall` with a pattern.
 
 ## Core rules
-Project rules (`Custom/`) can add to or replace your step file, never these (SPEC section 12.3). If a project rule contradicts one, follow the core rule and say so under "Different from the spec".
+Project rules (`Custom/`) change only step-file content: they can add to or replace your step file, never a rule in this file or in `SPEC.md` (SPEC section 12.3). These six are the ones a project rule most often runs into. If a project rule contradicts any rule here or in the spec, follow that rule and say so under "Different from the spec".
 1. One step per agent, in a fresh context.
 2. Checks never fix.
 3. A reviewer never reviews code it wrote.

@@ -32,7 +32,7 @@ env:
 extra_steps: none                 # steps this project runs on top of the five; not listed = never runs (SPEC 5.4). Example:
 # extra_steps:
 #   - step: "4a Pre-push review"  # step file in Workflow/Steps/ or Custom/
-#     run: always                 # always: every task, at its place in the flow · on_request: only when the Owner asks (`add step`)
+#     run: always                 # always: every task, at its place in the flow (tasks planned earlier: `add step`) · on_request: only when the Owner asks (`add step`)
 # Optional:
 # ui_rule: "Build only from <component library>, the way <existing screen> uses it. No new shared components, no custom CSS."
 # models: { planner: "<model>", build: "<model>", review: "<a different model from build>" }

@@ -30,6 +30,6 @@ Default step file, Kuznia Relay 1.3. Every `3 Build` prompt, fix rounds (`3 Buil
 ## Report
 From `Workflow/Templates/Report.md`. Under "Findings or changes":
 - First Build: what changed, file by file.
-- Fix round: one row per finding ID, in the reply format from `4 Review.md`: `F3: Fixed in <sha>, regression test <name> (or proof command <command>), siblings checked: <where>`.
+- Fix round: one row per finding ID: what changed, then the reply line from `4 Review.md`: `F3: Fixed in <sha>, regression test <name> (or proof command <command>), siblings checked: <where>`.
 
 Git and Tests hold real output, push output included.

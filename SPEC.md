@@ -137,13 +137,19 @@ On `report`, the planner writes the merge hash into the card (`merge:`) and the 
 - Done works in the feature worktree. `AGENT-RULES.md` gives the commands.
 
 ### 5.4 Extra steps
-A project MAY run extra steps on top of the five. A step runs only if it is listed under `extra_steps` in `RELAY.md`; a step not listed never runs. Each entry names the step and how it runs:
-- `run: always`: the step runs in every task, at its place in the flow. The planner puts it on the card's **Extra steps** line at `plan` or `new task`.
-- `run: on_request`: the step runs only in a task where the Owner asks for it (`add step <task>: <step>`), and only if the task hasn't passed its place yet.
+A project MAY run extra steps on top of the five. A step runs only if it is listed under `extra_steps` in `RELAY.md`; a step not listed never runs. Each entry has two keys: `step` (the step name, e.g. `"4a Pre-push review"`) and `run` (`always` or `on_request`):
+- `run: always`: the step runs in every task, at its place in the flow. The planner puts it on the card's **Extra steps** line at `plan` or `new task`. For a task planned before the step was listed, the Owner adds it with `add step`.
+- `run: on_request`: the step runs only in a task where the Owner asks for it (`add step <task>: <step>`).
 
-An extra step has a step file that says where it sits (after which step), its job, rules, checklist and report shape. Its name follows section 4: the number of the step it follows plus a letter. Its prompt and report are named like any other step (`P1-T2 - 4a Pre-push review.md`), with the same round numbers. If it is a check, section 6 applies to it in full: findings go to a fix round (`3 Build (n)`), and the re-check is the next round of the extra step with the fix round's number.
+`add step` accepts any step listed in `extra_steps`, and only while the task hasn't passed the step's place.
 
-Relay ships one extra step: **`4a Pre-push review`** (`Workflow/Steps/4a Pre-push review.md`). It sits after code approval and before Done, because Done pushes the feature branch that outside reviewers see. A fresh agent reviews the whole change (the feature branch with the approved commit merged, against `base`) with the Review checklist, runs the Done test list on it, and re-checks every earlier outside reviewer comment as handled or not, with `file:line`. A clean Pre-push review moves the task to Done. If a fix round ran, the code changed, so the Owner approves the new commit before Done.
+An extra step has a step file that says where it sits (after which step), its job, rules, checklist and report shape. Its name follows section 4: the number of the step it follows plus a letter. Its prompt and report are named like any other step (`P1-T2 - 4a Pre-push review.md`), with the same round numbers.
+
+**Where it runs.** When step N is finished (its report, plus the Owner's approval where step N needs one), the task moves to the first extra step `N<letter>` on the card, in letter order, and only then to step N+1. After a clean extra step that needs no approval, the task moves on the same way. When the Owner approves after a clean re-check of an extra step, the task moves to the step after that extra step (for `4a`: Done).
+
+**Checks and fix rounds.** If an extra step is a check, section 6 applies to it in full: findings go to a fix round (`3 Build (n)`), and the re-check is the next round of the extra step with the fix round's number. An extra check also runs again, with the fix round's number, after any later fix round that changes code it already checked; it runs right after the re-check of the check that raised the findings.
+
+Relay ships one extra step: **`4a Pre-push review`** (`Workflow/Steps/4a Pre-push review.md`). It sits after code approval and before Done, because Done pushes the feature branch that outside reviewers see. A fresh agent reviews the whole change (the feature branch with the commit under review merged, against `base`) with the Review checklist, runs the Done test list on it, and re-checks every earlier outside reviewer comment as handled or not, with `file:line`. The commit under review is the approved commit, or on a re-check the last fix-round commit. A finding in code from another task (already merged into the feature branch) names that task; the planner logs it as a new corrective task (`new task`) or a `2 Spec fix`, and the Owner picks. A clean Pre-push review moves the task to Done. If a fix round ran, the code changed, so the Owner approves the new commit, then Done.
 
 A project adds its own extra step by writing its step file in `Custom/` and listing it in `extra_steps`.
 
@@ -185,9 +191,9 @@ A fresh agent runs the next round of the check that raised the findings: `2 Spec
 New findings take the next IDs and go round the loop again.
 
 ### 6.5 Exit and round limit
-A check is **clean** when no blocker or should-fix finding is open. Then the Owner approves (Spec → Build, code → Done, or the extra step placed before Done). A clean Pre-push review needs no new approval unless a fix round changed the code (section 5.4).
+A check is **clean** when no blocker or should-fix finding is open. Then the Owner approves (Spec → Build, code → Done, or the extra step placed before Done). A clean Pre-push review needs no new approval unless a fix round changed the code; approval after a clean re-check of an extra step moves the task to the step after that extra step (for `4a`: Done) (section 5.4).
 
-If the **third** check of the same step still finds a blocker, or a finding is reopened twice, the loop stops. The planner writes a short note in the task card (what keeps failing and why) with options: split the task, rewrite that part of the spec, or change the approach. The Owner picks.
+If the **third** check of the same step (count runs, not the number in the name) still finds a blocker, or a finding is reopened twice, the loop stops. The planner writes a short note in the task card (what keeps failing and why) with options: split the task, rewrite that part of the spec, or change the approach. The Owner picks.
 
 ### 6.6 Finding status
 `open` → `fixed` (fix round) → `verified` (re-check). Or: `later` (nit), `won't fix` (Owner), `blocked` (needs an outside answer), `reopened` (re-check says not fixed).
@@ -239,22 +245,22 @@ The planner MUST support these commands. Tools SHOULD expose them as buttons or 
 | `new task <F>: <name>` | Add one task: card, Board row, Plan line |
 | `prompt <task>` | Write the prompt for the task's current step; reply with the paste line |
 | `report <task>` | Read the report of the highest round of the current step, update the docs, move the step |
-| `approve <task>` | Add a dated "Owner approved" row to the card's Steps table; code approval names the reviewed commit. Spec approved → Build; code approved → Done, or the extra step placed before it |
+| `approve <task>` | Add a dated "Owner approved" row to the card's Steps table; code approval names the reviewed commit. Spec approved → Build; code approved → Done, or the extra step placed before it; approval after a clean extra-step re-check → the step after that extra step (for `4a`: Done) |
 | `fix <task>` | Start the fix round: fix spec findings in the card, write the `3 Build (n)` prompt for code findings |
 | `findings <task>` | Show open findings: ID, severity, decision, round |
-| `add step <task>: <step>` | Add a `run: on_request` extra step from `RELAY.md` to the task (section 5.4), if the task hasn't passed its place |
+| `add step <task>: <step>` | Add an extra step listed in `extra_steps` (`always` or `on_request`) to the task (section 5.4), if the task hasn't passed its place |
 
 ---
 
 ## 9. Rules for agents
 
-Every agent follows `AGENT-RULES.md`. Every prompt MUST link it, its step file and the non-empty Custom files for that step (section 12), with absolute paths.
+Every agent follows `AGENT-RULES.md`. Every prompt MUST link it, its step file (extension steps: the extension file) and the non-empty Custom files for that step (section 12), with absolute paths.
 
 ---
 
 ## 10. Project config (`RELAY.md`)
 
-Every project has one config file, from the `RELAY.md` template. Its YAML front matter is what tools read; prompts link it. The front matter MUST define `relay_spec`, `owner`, `knowledge_base` (an absolute path valid on every machine that runs agents), `repo`, `base`, `allowed_remote` (name and URL of the only remote agents push to), `worktrees` (folder for task worktrees), `features` (each with `id`, `requirement`, `branch`, `worktree`, `task_branch_prefix`), `source_precedence` (section 7.3), `test_commands` (including `done`, the full list run at Done) and `env`; a key that doesn't apply is set to `none`. Paths in it are relative to `knowledge_base` unless absolute. It MAY define `extra_steps` (section 5.4; absent or `none` means no extra steps), `ui_rule`, `models` (reviews SHOULD run on a different model from the build) and `stop_points_extra`. Extensions MAY add keys.
+Every project has one config file, from the `RELAY.md` template. Its YAML front matter is what tools read; prompts link it. The front matter MUST define `relay_spec`, `owner`, `knowledge_base` (an absolute path valid on every machine that runs agents), `repo`, `base`, `allowed_remote` (name and URL of the only remote agents push to), `worktrees` (folder for task worktrees), `features` (each with `id`, `requirement`, `branch`, `worktree`, `task_branch_prefix`), `source_precedence` (section 7.3), `test_commands` (including `done`, the full list run at Done) and `env`; a key that doesn't apply is set to `none`. Paths in it are relative to `knowledge_base` unless absolute. It MAY define `extra_steps` (section 5.4: a list of entries, each with `step` and `run: always | on_request`; absent or `none` means no extra steps), `ui_rule`, `models` (reviews SHOULD run on a different model from the build) and `stop_points_extra`. Extensions MAY add keys.
 
 ---
 
@@ -286,14 +292,14 @@ Each step has one file in `Workflow/Steps/`: `1 Analyze.md`, `2 Spec check.md`, 
 | File | Applies to |
 |---|---|
 | `All steps.md` | Every step: code style, thinking style, project quirks |
-| `<#> <Step>.md` | One step. By default it adds rules. With `replaces: default` as its first line, it replaces the step file's content |
+| `<#> <Step>.md` | One step. By default it adds rules. With `replaces: default` as the first line of the file (above its comment), it replaces the step file's content. `4 Review.md` also applies to `4a Pre-push review`; when it replaces the default, Pre-push review uses its checklist |
 | `Review standards.md` | Review steps (`4 Review`, `4a Pre-push review`), read first: what the team's reviewers keep flagging |
 | `Planner.md` | The planner: how this project wants Plans, Specs and prompts written |
 
-Order, strongest first: the core rules (12.3), `Custom/<#> <Step>.md`, `Custom/All steps.md`, the step file. A Custom file with nothing outside HTML comments is empty and changes nothing; the planner links only non-empty ones. `CUSTOMIZE.md` maps each kind of wish to the file to edit. Project wishes MUST NOT be written into `SPEC.md`, `AGENT-RULES.md`, `Workflow/Steps/` or `Workflow/Templates/`.
+Custom files change only step-file content. `SPEC.md` and `AGENT-RULES.md` always win over them. Order, strongest first: `SPEC.md` and `AGENT-RULES.md`, `Custom/<#> <Step>.md`, `Custom/All steps.md`, the step file. A Custom file with nothing outside HTML comments is empty and changes nothing; the planner links only non-empty ones, and a file that replaces the step file is linked once, as the step file. `CUSTOMIZE.md` maps each kind of wish to the file to edit. Project wishes MUST NOT be written into `SPEC.md`, `AGENT-RULES.md`, `Workflow/Steps/` or `Workflow/Templates/`.
 
 ### 12.3 Core rules
-No Custom file can override these:
+No Custom file can override anything in `SPEC.md` or `AGENT-RULES.md`. These six are the rules a Custom file most often runs into:
 1. One step per agent, in a fresh context.
 2. Checks never fix.
 3. A reviewer never reviews code it wrote.
@@ -301,7 +307,7 @@ No Custom file can override these:
 5. File and folder names (section 4).
 6. The verdict line (section 6.1).
 
-If a Custom line contradicts a core rule, the core rule wins: the planner leaves the line out of the prompt and tells the Owner, and an agent that meets one notes it under "Different from the spec". Everything else in this spec changes only with a new spec version.
+If a Custom line contradicts one of these, or any other rule in `SPEC.md` or `AGENT-RULES.md`, that rule wins: the planner leaves the line out of the prompt and tells the Owner, and an agent that meets one notes it under "Different from the spec". The spec and the agent rules change only with a new spec version.
 
 ---
 

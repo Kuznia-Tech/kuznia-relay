@@ -1,6 +1,6 @@
 # Board
 
-Steps: **1 Analyze → 2 Spec check → 3 Build → 4 Review → 5 Done**. Process: [[SPEC]] · Config: [[RELAY]]
+Steps: **1 Analyze → 2 Spec check → 3 Build → 4 Review → 5 Done**, plus the extra steps listed in [[RELAY]] at their place. Process: [[SPEC]] · Config: [[RELAY]] · Changes: [[CUSTOMIZE]]
 
 _Last updated: 2026-11-06_
 

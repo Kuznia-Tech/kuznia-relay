@@ -4,6 +4,8 @@ This folder shows one Kuznia Relay task taken through every step, with the files
 
 A real knowledge base also holds copies of `SPEC.md` and `AGENT-RULES.md` from the repository root; they are left out here.
 
+The kit files in `kb/` (`AGENTS.md`, `CLAUDE.md`, `CUSTOMIZE.md`, `RELAY.md`, `Custom/`, `Workflow/Steps/`, `Workflow/Templates/`) are Kuznia Relay 1.3. The run itself (task card, prompts, reports) was made with 1.2 and is kept as it ran. The only visible difference: a 1.2 prompt carries its step rules under "Rules for this step", while a 1.3 prompt links the step file (`Workflow/Steps/<step>.md`) and the project's non-empty `Custom/` files instead. The `Custom/` files here are empty and `extra_steps` is `none`, so a 1.3 run of this task would do the same steps.
+
 ## Walkthrough
 
 Task card: [P1-T1 Version flag](kb/Workflow/Tasks/P1-T1%20Version%20flag.md) · Board: [Board](kb/Workflow/Board.md) · Plan: [P1 - Plan](kb/Implementation/P1%20-%20Plan.md) · Decisions: [Decisions](kb/Decisions.md)

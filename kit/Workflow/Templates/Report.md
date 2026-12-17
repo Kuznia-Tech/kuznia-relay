@@ -7,11 +7,7 @@
 Three lines max: what you did and what came out of it.
 
 ## Findings or changes
-- Analyze: answer each question from the prompt, with `file:line` references.
-- Build: what changed, file by file.
-- Build fix round: one row per finding ID: what changed, and the test that fails on the old code (or the proof command for a finding that isn't about behaviour).
-- Done: merge hash, Done tag, full test output, push output.
-- Spec check / Review: the two tables below. Don't fix anything and don't offer to.
+What goes here is in your step file's "Report" section (`Workflow/Steps/<step>.md`, or the project's `Custom/<step>.md` if it replaces it). Checks (Spec check, Review, Pre-push review) fill the two tables below. Don't fix anything and don't offer to.
 
 ### Previous findings (re-check only)
 | ID | Result | Proof |
@@ -24,6 +20,8 @@ Most serious first. Continue the IDs from the task card (never reuse one).
 | ID | Severity | Finding | Where | Suggested fix |
 |---|---|---|---|---|
 | F7 | blocker / should fix / nit | one line | `file:line` or spec step | one line; options A/B/C if there is a real choice |
+
+Evidence (Review, Pre-push review): one block per ID under this table, with the failing test, script or exact input → wrong result.
 
 ## Design check
 One line per point: match, conflict (with what), or gap (not in the sources). If `RELAY.md` has a `ui_rule`: the existing component used and the screen it copies (`file:line`), or what breaks the rule.
@@ -51,4 +49,4 @@ Commands you ran and their result (pass/fail counts). Read-only steps may write 
 
 ## Suggested next step
 
-<!-- Spec check / Review only: replace this comment with the verdict as the file's last line, either `Verdict: clean` or `Verdict: fix round needed: F3, F5`. -->
+<!-- Checks only (Spec check, Review, Pre-push review): replace this comment with the verdict as the file's last line, either `Verdict: clean` or `Verdict: fix round needed: F3, F5`. -->

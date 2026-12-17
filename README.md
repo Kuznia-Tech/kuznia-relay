@@ -2,7 +2,7 @@
 
 Kuznia Relay lets one engineer deliver real features with AI coding agents (Claude Code, Codex, or any agent CLI) without losing control. Every step runs in a **fresh agent**, every check is separate from its fix, and every claim comes with **evidence in files**: git hashes, diff stats, test output. All state lives in a plain Markdown knowledge base, not in chat.
 
-Spec version 1.2 · [MIT licence](LICENSE)
+Spec version 1.3 · [MIT licence](LICENSE)
 
 ## Why
 Long agent sessions drift, review themselves, and report "done" without proof. Relay splits the work into short legs and passes a baton between them:
@@ -12,7 +12,7 @@ Owner: prompt P1-T1  →  planner writes the prompt  →  fresh agent does one s
 Owner: report P1-T1  →  planner reads the evidence, updates the docs, says what's next
 ```
 
-Each task goes **Analyze → Spec check → Build → Review → Done**. Checks only find problems; fixes happen in separate, scoped rounds followed by a re-check. Small technical calls are made and logged for you to review later; scope, requirements and approvals always stop for you.
+Each task goes **Analyze → Spec check → Build → Review → Done**, plus any extra steps a project turns on (Relay ships **Pre-push review**). Checks only find problems; fixes happen in separate, scoped rounds followed by a re-check. Small technical calls are made and logged for you to review later; scope, requirements and approvals always stop for you.
 
 ## Who it's for
 Engineers and small teams who already use coding agents and want them to ship merge-ready work on a real codebase, with a paper trail a reviewer or client can follow. It shines on features that take more than one session.
@@ -56,14 +56,27 @@ See [example/](example/) for a complete run on a toy app: a spec check with a fi
 | [SPEC.md](SPEC.md) | The spec: roles, steps, check-and-fix loop, decisions, naming, config, report contract |
 | [AGENT-RULES.md](AGENT-RULES.md) | Rules every coding agent follows, including the git and worktree commands |
 | [kit/](kit/) | The knowledge base to copy: config, Board, Decisions, planner instructions, templates |
+| [kit/Workflow/Steps/](kit/Workflow/Steps/) | One file per step (`1 Analyze` … `5 Done`, plus `4a Pre-push review`): job, rules, checklist, report shape |
+| [kit/Custom/](kit/Custom/) | Your project's rules, which win over the step files: `All steps.md`, one file per step, `Review standards.md`, `Planner.md` |
+| [kit/CUSTOMIZE.md](kit/CUSTOMIZE.md) | Map of where to change what, for you and your AI agents |
 | [example/](example/) | A worked example taken to Done |
 | [extensions/](extensions/) | Optional: [coordinator](extensions/coordinator.md) for unattended runs, [QA](extensions/qa.md) before hand-off |
 | [docs/tools.md](docs/tools.md) | Tools you can build on the file contract |
 | [CHANGELOG.md](CHANGELOG.md) | Spec versions |
 
+## Customising
+Every step has its own file in `Workflow/Steps/`. Your project's wishes go in `Custom/` in the knowledge base, never in the spec or the step files:
+- code style, thinking style, project quirks → `Custom/All steps.md`
+- stricter reviews → `Custom/4 Review.md`; what your reviewers keep flagging → `Custom/Review standards.md`
+- how Specs and Plans are written → `Custom/Planner.md`
+- your own version of a step → `Custom/<step>.md` starting with `replaces: default`
+- an extra step, such as Pre-push review → `extra_steps` in `RELAY.md`
+
+An empty Custom file changes nothing. A few core rules can't be overridden: one step per agent, checks never fix, no self-review, push only to the allowed remote, file names, the verdict line. The planner reads [CUSTOMIZE.md](kit/CUSTOMIZE.md), so you can simply ask it: "make reviews stricter about error handling".
+
 ## Good to know
 - **The agent rules run on trust today.** Nothing yet stops an agent that ignores "never force-push" or "edit only your report". A hooks pack that enforces them is planned.
-- The planner commands are plain text: `where are we?`, `plan`, `new task`, `prompt`, `report`, `approve`, `fix`, `findings`.
+- The planner commands are plain text: `where are we?`, `plan`, `new task`, `prompt`, `report`, `approve`, `fix`, `findings`, `add step`.
 - When the loop feels routine, the [coordinator extension](extensions/coordinator.md) can drive it overnight.
 
 ## Contributing

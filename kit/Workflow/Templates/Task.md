@@ -12,6 +12,8 @@ Feature: [[PX - Plan]] · Tracker: [[Board]] · Config: [[RELAY]]
 
 **Step:** 1 Analyze · **Waiting on:** Owner · **Next:** `prompt PX-TY`
 
+**Extra steps:** none (the `run: always` steps from `RELAY.md`, set at `plan` or `new task`, plus any added with `add step`)
+
 ## Goal
 One or two sentences.
 
@@ -22,7 +24,7 @@ One or two sentences.
 
 Other rows: `2 Spec fix (n)` (planner, no prompt or report), `Owner approved` (from `approve`), and each prompt run. Link prompts and reports as `[[Prompts/…]]` and `[[Reports/…]]`; write `—` when a row has none.
 
-Step names: `1 Analyze`, `2 Spec check`, `3 Build`, `4 Review`, `5 Done`, with `(n)` for later rounds.
+Step names: `1 Analyze`, `2 Spec check`, `3 Build`, `4 Review`, `5 Done`, plus the extra steps listed above (e.g. `4a Pre-push review`), with `(n)` for later rounds.
 
 ## Analysis summary
 The planner fills this in after the Analyze report.
@@ -36,7 +38,7 @@ The planner writes this. The Owner approves it.
 - **Out of scope:** what not to touch
 
 ## Findings
-From Spec checks and Reviews, filled in on "report". blocker / should fix → **fix**; nit → **later** ([[Improvements]]).
+From Spec checks, Reviews and Pre-push reviews, filled in on "report". blocker / should fix → **fix**; nit → **later** ([[Improvements]]).
 
 | ID | Found in | Severity | Finding | Decision | Fixed in | Status |
 |---|---|---|---|---|---|---|

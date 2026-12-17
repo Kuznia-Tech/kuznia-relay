@@ -3,14 +3,14 @@
 Every Kuznia Relay agent follows these, every step. Prompts link this file. Spec: `SPEC.md` in the knowledge base.
 
 ## Before you start
-1. Read your prompt, the task card, and every file they link. Paths in the prompt are absolute.
+1. Read your prompt, this file, your step file (`Workflow/Steps/<#> <Step>.md`, or the Custom file the prompt names in its place), the project rules the prompt lists (`Custom/…`), the task card, and every file they link. Paths in the prompt are absolute. Project rules win over the step file; the core rules below win over both.
 2. Read the requirement sources listed in `RELAY.md` (paths there are relative to the knowledge base) and check your work against them, in its precedence order. Report matches and conflicts under "Design check".
 3. Check the remote: `git remote get-url <name>` and `git remote get-url --push --all <name>` (one line, no others) must both equal the `allowed_remote` URL in `RELAY.md`. If not, stop and report.
 4. Fetch it and check that the branch you start from matches the remote. Say so in your report, with the base commit.
 5. Make your scratch folder in `/tmp` (or your OS temp folder) from the repo folder's name and your prompt's name: lower case, every run of spaces, brackets and dashes turned into one `-`, no trailing `-`. Repo `shop`, `P1-T2 - 3 Build (2)` → `mkdir /tmp/shop-p1-t2-3-build-2/`. If it already exists, stop and report. Quote every path that has spaces.
 
 ## Where you work
-- **Analyze, Spec check, Review:** a throwaway worktree in your scratch folder, removed when you finish:
+- **Analyze, Spec check, Review, Pre-push review:** a throwaway worktree in your scratch folder, removed when you finish:
   `git worktree add --detach /tmp/<scratch>/wt <remote>/<branch>` … `git worktree remove --force /tmp/<scratch>/wt` (`--force` is fine here: it is your own detached worktree). Then delete your scratch folder.
 - **First Build:** create the task branch and its worktree from the remote feature branch:
   `git worktree add --no-track -b <task branch> <worktrees>/<task id lower-case> <remote>/<feature branch>`
@@ -20,8 +20,8 @@ Every Kuznia Relay agent follows these, every step. Prompts link this file. Spec
 - Never change another task's worktree.
 
 ## While you work
-- Do one step: the one your prompt names.
-- **Spec check, Review:** change no code. Log findings in the report's Findings table, IDs continuing from the task card. Never fix them, never offer to. The report's last line is `Verdict: clean` or `Verdict: fix round needed: F3, F5` (blocker and should-fix IDs only; nits alone mean clean).
+- Do one step: the one your prompt names. Its job, rules, checklist and report shape are in your step file.
+- **Spec check, Review, Pre-push review:** change no code. Log findings in the report's Findings table, IDs continuing from the task card. Never fix them, never offer to. The report's last line is `Verdict: clean` or `Verdict: fix round needed: F3, F5` (blocker and should-fix IDs only; nits alone mean clean).
 - **Analyze:** change no code. Answer the prompt's questions with `file:line` references. No verdict.
 - **Build:** stay on the task branch and inside the spec. If the spec is wrong or unclear, stop and say so in the report. Stage files by name and check `git status` before committing; never commit build output or caches.
 - **Fix round:** fix only the listed finding IDs, one commit `[<TaskID>] Fix F3-F5`. For each finding add a test that fails on the old code, or, if the finding isn't about behaviour, a command whose output proves the fix.
@@ -37,6 +37,15 @@ Every Kuznia Relay agent follows these, every step. Prompts link this file. Spec
 ## Shared machine
 - Scratch files only in your own `/tmp/<scratch>/`. Never delete anything you didn't create.
 - Stop only processes you started, by PID or port. Never `pkill -f` / `killall` with a pattern.
+
+## Core rules
+Project rules (`Custom/`) can add to or replace your step file, never these (SPEC section 12.3). If a project rule contradicts one, follow the core rule and say so under "Different from the spec".
+1. One step per agent, in a fresh context.
+2. Checks never fix.
+3. A reviewer never reviews code it wrote.
+4. Push only to `allowed_remote`.
+5. File and folder names stay as SPEC section 4 gives them.
+6. A check report's last line is the verdict line.
 
 ## Always
 - Write the report, even when stuck. A partial report beats none. If a command you need failed, paste its output in place of the evidence.

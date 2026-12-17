@@ -44,6 +44,6 @@ From Spec checks, Reviews and Pre-push reviews, filled in on "report". blocker /
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
-Status: open → fixed → verified. Or: later, won't fix, blocked, reopened.
+Status: open → fixed → verified. Or: later, won't fix, blocked, reopened, moved (<task ID>).
 
 ## Open questions

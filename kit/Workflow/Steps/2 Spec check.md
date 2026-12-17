@@ -15,6 +15,7 @@ Check the Spec in the task card before anything is built: can it be built as wri
 - Log findings in the report's Findings table, IDs continuing from the task card. Never fix them, never offer to.
 - Severity: **blocker** (can't be built, wrong behaviour, contradicts a decision or a requirement), **should fix** (real problem, not fatal: missing test, edge case, unclear spec line), **nit** (polish, style, naming).
 - Give options A/B/C in "Suggested fix" only when there is a real choice.
+- **Evidence or drop** (`AGENT-RULES.md`): quote the Spec line each finding is about, and the code `file:line` when the finding is about the code. A finding without evidence is dropped, not logged.
 - **Re-check**, in this order: (1) each finding of the last round: fixed / partly / not fixed, with the Spec line as proof; (2) only what the spec fix changed, new problems only, settled points not raised again; (3) a quick end-to-end pass over the whole Spec.
 - The report's last line is `Verdict: clean` or `Verdict: fix round needed: F3, F5` (blocker and should-fix IDs only; nits alone mean clean).
 

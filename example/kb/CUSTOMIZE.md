@@ -47,7 +47,7 @@ A map for the Owner and for AI agents asked to change how Relay works here, e.g.
 - An empty Custom file (nothing outside its HTML comment) changes nothing.
 - `All steps.md` applies to every step; `<#> <Step>.md` to its step and wins over `All steps.md`. `4 Review.md` also applies to Pre-push review; when it replaces the default, Pre-push review uses its checklist.
 - By default a step's Custom file **adds** rules to the step file. With `replaces: default` as the first line of the file (above the comment) it **replaces** the step file's content.
-- Custom files change only step-file content. `SPEC.md` and `AGENT-RULES.md` always win.
+- Custom files change only step-file content and the planner's defaults (`Planner.md`). `SPEC.md` and `AGENT-RULES.md` always win.
 - Write plain rules, one per line, so the planner can copy or link them.
 
 ## What Custom can never change (core rules)

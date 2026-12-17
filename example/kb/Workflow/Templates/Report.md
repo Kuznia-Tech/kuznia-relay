@@ -21,7 +21,7 @@ Most serious first. Continue the IDs from the task card (never reuse one).
 |---|---|---|---|---|
 | F7 | blocker / should fix / nit | one line | `file:line` or spec step | one line; options A/B/C if there is a real choice |
 
-Evidence (Review, Pre-push review): one block per ID under this table, with the failing test, script or exact input → wrong result.
+Evidence (every check): one block per ID under this table, with the failing test, script or exact input → wrong result; for a Spec finding or one that isn't about behaviour, the quoted line or a command and its output.
 
 ## Design check
 One line per point: match, conflict (with what), or gap (not in the sources). If `RELAY.md` has a `ui_rule`: the existing component used and the screen it copies (`file:line`), or what breaks the rule.

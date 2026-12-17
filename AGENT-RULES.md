@@ -22,6 +22,7 @@ Every Kuznia Relay agent follows these, every step. Prompts link this file. Spec
 ## While you work
 - Do one step: the one your prompt names. Its job, rules, checklist and report shape are in your step file.
 - **Spec check, Review, Pre-push review:** change no code. Log findings in the report's Findings table, IDs continuing from the task card. Never fix them, never offer to. The report's last line is `Verdict: clean` or `Verdict: fix round needed: F3, F5` (blocker and should-fix IDs only; nits alone mean clean).
+- **Check steps (Spec check, Review, extra checks such as Pre-push review): evidence or drop.** Every finding has its location (`file:line` or the Spec line) and evidence: for code, a failing test, a script, or an exact input → wrong result; for a finding that isn't about behaviour, a command whose output shows it, or the quoted line. A finding without evidence is dropped, not logged.
 - **Analyze:** change no code. Answer the prompt's questions with `file:line` references. No verdict.
 - **Build:** stay on the task branch and inside the spec. If the spec is wrong or unclear, stop and say so in the report. Stage files by name and check `git status` before committing; never commit build output or caches.
 - **Fix round:** fix only the listed finding IDs, one commit `[<TaskID>] Fix F3-F5`. For each finding add a test that fails on the old code, or, if the finding isn't about behaviour, a command whose output proves the fix.
@@ -39,7 +40,7 @@ Every Kuznia Relay agent follows these, every step. Prompts link this file. Spec
 - Stop only processes you started, by PID or port. Never `pkill -f` / `killall` with a pattern.
 
 ## Core rules
-Project rules (`Custom/`) change only step-file content: they can add to or replace your step file, never a rule in this file or in `SPEC.md` (SPEC section 12.3). These six are the ones a project rule most often runs into. If a project rule contradicts any rule here or in the spec, follow that rule and say so under "Different from the spec".
+Project rules (`Custom/`) change only step-file content and the planner's defaults (`Planner.md`): they can add to or replace your step file, never a rule in this file or in `SPEC.md` (SPEC section 12.3). These six are the ones a project rule most often runs into. If a project rule contradicts any rule here or in the spec, follow that rule and say so under "Different from the spec".
 1. One step per agent, in a fresh context.
 2. Checks never fix.
 3. A reviewer never reviews code it wrote.
